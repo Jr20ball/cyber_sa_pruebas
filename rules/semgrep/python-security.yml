@@ -1,0 +1,7 @@
+
+rules:
+  - id: subprocess-shell-true
+    message: Evita usar shell=True con entradas no controladas
+    languages: [python]
+    severity: WARNING
+    pattern: subprocess.Popen(..., shell=True, ...)

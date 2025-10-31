@@ -1,0 +1,38 @@
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+*.egg-info/
+.dist/
+build/
+dist/
+
+# Envs
+.venv/
+.env
+.env.*
+
+# VS Code / Jupyter
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+.ipynb_checkpoints/
+
+# Data
+data/raw/
+data/tmp/
+data/processed/
+
+# Reports
+*.html
+*.xml
+*.json
+bandit-report.json
+semgrep-report.json
+coverage.xml
+
+# Devcontainer
+.devcontainer/.cache/

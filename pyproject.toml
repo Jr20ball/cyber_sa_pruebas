@@ -1,0 +1,57 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyber-sa-project"
+version = "0.1.0"
+description = "Plantilla para proyectos de Ciberseguridad y Situational Awareness"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "you", email = "you@example.com" }]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+    "requests>=2.32",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.3",
+    "isort>=5.13",
+    "ruff>=0.6",
+    "pytest>=8.2",
+    "pytest-cov>=4.1",
+    "bandit>=1.7",
+    "pre-commit>=3.7",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E","W","F","I","N","UP","PL","BLE","B","S","B904"]
+ignore = ["E203"]
+exclude = ["build","dist",".venv"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q --cov=src --cov-report=term-missing"
+testpaths = ["tests"]
+
+[tool.bandit]
+skips = ["B101"]  # permite assert en tests
+targets = ["src"]
